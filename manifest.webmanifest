@@ -1,0 +1,17 @@
+{
+  "name": "宅建2026 本試験型模試02",
+  "short_name": "宅建模試02",
+  "description": "50問の本番・学習モード、各肢解説、音声、採点、復習、学習記録",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#091a28",
+  "theme_color": "#091a28",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
