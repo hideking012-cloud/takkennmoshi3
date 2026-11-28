@@ -655,8 +655,10 @@
       ctx.save(); ctx.globalAlpha = eo(tt / .6);
       let x = x0; const y = y0 + 64 + i * rh;
       r.forEach((c, j) => { ctx.fillStyle = j === 0 ? PAPER2 : PAPER; rr(x, y, cw[j] - 6, rh - 8, 6); ctx.fill(); ctx.strokeStyle = 'rgba(40,71,122,.15)'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = '#14254a'; ctx.font = (j === 0 ? fs_ : f)(j === 0 ? 800 : 600, j === 0 ? fs + 1 : fs); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        const ls = c.split('\n'); ls.forEach((l, k) => ctx.fillText(l, x + 16, y + (rh - 8) / 2 + (k - (ls.length - 1) / 2) * (fs + 6)));
+        const ls = c.split('\n'); let z = j === 0 ? fs + 1 : fs; const fnt = q => (j === 0 ? fs_ : f)(j === 0 ? 800 : 600, q);
+        ctx.font = fnt(z); const mw = Math.max(...ls.map(l => ctx.measureText(l).width)); if (mw > cw[j] - 30) { z = Math.max(12, z * (cw[j] - 30) / mw); ctx.font = fnt(z); }
+        ctx.fillStyle = '#14254a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ls.forEach((l, k) => ctx.fillText(l, x + 16, y + (rh - 8) / 2 + (k - (ls.length - 1) / 2) * (z + 6)));
         x += cw[j]; });
       ctx.restore();
     });
@@ -667,7 +669,7 @@
       ctx.fillStyle = '#14254a'; ctx.fillRect(0, 0, W, 250 * eo(t / .9));
       ctx.fillStyle = '#e07a1f'; ctx.fillRect(0, 250 * eo(t / .9), W * eo((t - .4) / 1.2), 8);
       ctx.save(); ctx.globalAlpha = eo((t - .3) / 1); ctx.font = fs_(700, 22); ctx.fillStyle = '#9fb4d8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(SERIES, 90, 92); ctx.restore();
-      ctx.save(); ctx.globalAlpha = eo((t - .6) / 1.2); ctx.font = fs_(900, main.length > 9 ? 70 : 84); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.save(); ctx.globalAlpha = eo((t - .6) / 1.2); ctx.font = fs_(900, main.length > 20 ? 46 : main.length > 15 ? 54 : main.length > 12 ? 62 : main.length > 9 ? 70 : 84); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#ffffff'; ctx.fillText(main, 90 + (1 - eo((t - .6) / 1.2)) * -20, 172); ctx.restore();
       if (t > 1.4) { ctx.save(); ctx.globalAlpha = eo((t - 1.4) / 1); ctx.font = fs_(800, 36); ctx.fillStyle = '#14254a'; ctx.textAlign = 'left'; ctx.fillText(sub, 90, 340); ctx.restore(); }
       if (t > 2.2) { ctx.save(); ctx.globalAlpha = eo((t - 2.2) / 1); ctx.font = f(500, 20); ctx.fillStyle = '#4a5878'; ctx.textAlign = 'left';
@@ -818,7 +820,7 @@
       ctx.save(); ctx.globalAlpha = eo(t / .6);
       panel(90, 128, 1100, reveal ? 250 : 330, '');
       ctx.fillStyle = '#14254a'; rr(90, 128, 190, 46, [10, 0, 10, 0]); ctx.fill(); ctx.font = fs_(800, 20); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('過去問型 ○×', 185, 152);
-      const ls = wrapJa(q, 38); const sz = ls.length > 4 ? 25 : 28;
+      const ls = wrapJa(q, 36); const sz = ls.length > 4 ? 25 : 28;
       ls.forEach((l, j) => { ctx.font = fs_(700, sz); ctx.fillStyle = '#14254a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(l, 130, (reveal ? 262 : 300) + (j - (ls.length - 1) / 2) * sz * 1.5); });
       ctx.restore();
       if (!reveal) {
