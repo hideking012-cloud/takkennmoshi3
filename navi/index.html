@@ -12,7 +12,7 @@
    IDEA: 本試験のマークシート。50問を分野ごとに色分けし、問番号からテーマへ飛べる
    PICTURE: 50マスの解答欄（権利14・法令8・税3・業法20・免除5）
    COLOUR and TYPE: 白×濃紺#14254a、アクセントのオレンジ#e07a1f。Noto Sans JP
-   LAYOUT: 上に紹介とマークシート、令和8年の結果、分野別の12テーマ、使い方 */
+   LAYOUT: 上に紹介とマークシート、令和8年の結果、分野別の38テーマ、使い方 */
 :root{color-scheme:light;--bg:#f4f7fb;--ink:#14254a;--sub:#4a5878;--line:#d5deeb;--navy:#14254a;--or:#e07a1f;--card:#fff;
  --c1:#c53030;--c2:#2f855a;--c3:#b7791f;--c4:#2b6cb0;--c5:#6b46c1;--c6:#0f766e}
 *{box-sizing:border-box;min-width:0}
@@ -64,6 +64,8 @@ h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.2}
 .acts .v{background:var(--navy);color:#fff}.acts .v:hover{background:#22386a}
 .acts .r{border:1.5px solid var(--navy)}.acts .r:hover{background:#eef3fa}
 .acts small{font-weight:500;opacity:.8}
+.wip{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:6px;background:#eef2f8;color:var(--sub);font-weight:700;font-size:14px}
+.field{scroll-margin-top:16px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .how div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .how b{display:block;font-size:17px;margin-bottom:4px}
@@ -78,13 +80,13 @@ footer{background:var(--navy);color:#c9d5e8;font-size:13px;padding:26px 0 36px}
 <header>
  <div class="wrap hero">
   <div>
-   <p class="kick">令和8年度試験対応 ／ 全12テーマ</p>
+   <p class="kick">令和8年度試験対応 ／ 全38テーマ（13テーマ公開中）</p>
    <h1>宅建 <b>合格ナビ</b></h1>
-   <p class="lead">NotebookLMの宅建ノート（287ソース）から論点を抜き出し、令和8年度の法改正と本試験の結果も反映しました。テーマごとに、ナレーションと字幕つきの動画（4〜7分）と、表で整理したレポートがあります。</p>
-   <div class="btns"><a class="btn or" href="#themes">12テーマを見る</a><a class="btn ln" href="tk11_kaisei_animation.html">法改正まとめの動画</a><a class="btn ln" href="../">模試で腕試し</a></div>
+   <p class="lead">NotebookLMの宅建ノート（287ソース）から論点を抜き出し、令和8年度の法改正と本試験の結果も反映しました。テーマごとに、ナレーションと字幕つきの動画（1テーマ7〜13分、過去問型の○×演習つき）と、同じ内容を表と解説で読めるレポートがあります。</p>
+   <div class="btns"><a class="btn or" href="#themes">38テーマを見る</a><a class="btn ln" href="k11_8shu_animation.html">8種制限の動画</a><a class="btn ln" href="../">模試で腕試し</a></div>
   </div>
   <div class="sheet" aria-label="本試験50問の分野別マークシート">
-   <h2>本試験50問の解答欄 <span>問番号を押すとテーマへ</span></h2>
+   <h2>本試験50問の出題位置 <span>例年の位置。押すとテーマへ</span></h2>
    <div class="grid50" id="grid50"></div>
    <div class="legend" id="legend"></div>
   </div>
@@ -107,7 +109,7 @@ footer{background:var(--navy);color:#c9d5e8;font-size:13px;padding:26px 0 36px}
 
 <section id="themes" style="padding-top:0">
  <div class="wrap">
-  <h2 class="sec">分野別の12テーマ</h2>
+  <h2 class="sec">分野別の38テーマ</h2>
   <p class="secsub">業法から始めるのがおすすめです。配点が大きく、ルールがはっきりしているので伸びやすい分野です。</p>
   <div id="list"></div>
  </div>
@@ -129,33 +131,19 @@ footer{background:var(--navy);color:#c9d5e8;font-size:13px;padding:26px 0 36px}
 </footer>
 
 <script>
-{
+const T=[{"k": "k01_teigi", "f": "gyo", "t": "宅建業の定義と免許の要否", "s": "宅地・建物・取引・業の判定、免許不要の者、みなし業者", "d": "9:12"}, {"k": "k02_menkyo", "f": "gyo", "t": "免許の種類・更新・免許換え・届出", "s": "大臣と知事、5年更新、免許換え、変更・廃業等の届出", "d": "8:52"}, {"k": "k03_kekkaku", "f": "gyo", "t": "免許の欠格事由", "s": "破産、取消、刑罰と罰金の罪、執行猶予、未成年者・法人", "d": "9:48"}, {"k": "k04_takkenshi", "f": "gyo", "t": "宅建士の登録・宅建士証・登録の移転", "s": "登録の要件と欠格、変更の登録、法定講習、移転、届出", "d": "9:29"}, {"k": "k05_hoshokin", "f": "gyo", "t": "営業保証金", "s": "供託額と場所、届出、還付、不足額、保管替え、取戻し", "d": "8:31"}, {"k": "k06_kyokai", "f": "gyo", "t": "保証協会と弁済業務保証金", "s": "分担金60万・30万、認証、還付充当金、営業保証金との比較", "d": "8:44"}, {"k": "k07_baikai", "f": "gyo", "t": "媒介契約の規制", "s": "一般・専任・専属専任、有効期間、報告、レインズ、34条の2書面", "d": "9:04"}, {"k": "k08_gyomu", "f": "gyo", "t": "広告規制・業務上の規制・事務所の備付け", "s": "広告と契約の時期、取引態様、禁止行為、帳簿・名簿、案内所", "d": "11:00"}, {"k": "k09_35jo", "f": "gyo", "t": "重要事項の説明（35条書面）", "s": "説明の方法、IT重説、取引ごとの説明事項、区分所有建物", "d": "10:29"}, {"k": "k10_37jo", "f": "gyo", "t": "37条書面（契約書面）", "s": "交付の相手と時期、必要的・任意的記載事項、35条との比較", "d": "7:08"}, {"k": "k11_8shu", "f": "gyo", "t": "8種制限", "s": "クーリングオフ、手付と損害賠償の2割、保全措置、他人物売買、契約不適合", "d": "13:08"}, {"k": "k12_hoshu", "f": "gyo", "t": "報酬額の制限", "s": "速算式、代理は2倍、貸借1か月分、低廉な空家等の特例", "d": "9:47"}, {"k": "k13_kantoku", "f": "gyo", "t": "監督処分・罰則・住宅瑕疵担保履行法", "s": "処分権者、必要的取消、罰則、資力確保と基準日届出", "d": "9:06"}, {"k": "k14_ishi", "f": "ken", "t": "意思表示と制限行為能力者", "s": "詐欺・強迫・錯誤・虚偽表示・心裡留保、未成年者・成年被後見人", "d": ""}, {"k": "k15_dairi", "f": "ken", "t": "代理", "s": "顕名、代理権の濫用、無権代理と表見代理、復代理、自己契約", "d": ""}, {"k": "k16_jiko", "f": "ken", "t": "時効・条件・期限", "s": "取得時効と消滅時効、完成猶予と更新、援用・放棄", "d": ""}, {"k": "k17_bukken", "f": "ken", "t": "物権変動・共有・相隣関係", "s": "登記と対抗、第三者の範囲、取消・解除と登記、共有、相隣", "d": ""}, {"k": "k18_teito", "f": "ken", "t": "抵当権・根抵当権", "s": "物上代位、法定地上権、抵当権と賃貸借、根抵当権", "d": ""}, {"k": "k19_baibai", "f": "ken", "t": "債務不履行・解除・売買・契約不適合", "s": "履行遅滞、損害賠償、解除、手付、危険負担、契約不適合責任", "d": ""}, {"k": "k20_saiken", "f": "ken", "t": "保証・連帯債務・債権譲渡・相殺・弁済", "s": "保証と連帯保証、連帯債務、債権譲渡の対抗要件、相殺", "d": ""}, {"k": "k21_chintai", "f": "ken", "t": "賃貸借・使用貸借・請負・委任・不法行為", "s": "転貸と解除、敷金、使用者責任、工作物責任", "d": ""}, {"k": "k22_sozoku", "f": "ken", "t": "相続", "s": "法定相続分、承認と放棄、遺言、遺留分、配偶者居住権", "d": ""}, {"k": "k23_shakuchi", "f": "ken", "t": "借地借家法", "s": "借地権の存続期間と対抗力、定期借地権、借家の更新・定期借家", "d": ""}, {"k": "k24_kubun", "f": "ken", "t": "区分所有法", "s": "共用部分、規約、集会の決議要件、建替え、令和8年改正", "d": ""}, {"k": "k25_toki", "f": "ken", "t": "不動産登記法", "s": "表示と権利の登記、申請義務、相続登記・住所変更登記の義務化", "d": ""}, {"k": "k26_toshikei", "f": "hou", "t": "都市計画法", "s": "区域区分、用途地域、地区計画、都市計画事業の制限", "d": ""}, {"k": "k27_kaihatsu", "f": "hou", "t": "開発許可", "s": "開発行為、許可不要の例外、手続き、建築の制限", "d": ""}, {"k": "k28_kenki1", "f": "hou", "t": "建築基準法①（単体規定・道路・用途制限）", "s": "単体規定、道路と接道、用途制限の表、建築確認", "d": ""}, {"k": "k29_kenki2", "f": "hou", "t": "建築基準法②（建蔽率・容積率・高さ）", "s": "建蔽率の緩和、容積率と前面道路、斜線制限、日影規制", "d": ""}, {"k": "k30_kokudo", "f": "hou", "t": "国土利用計画法・農地法", "s": "事後届出の面積と手続き、農地法3条・4条・5条", "d": ""}, {"k": "k31_morido", "f": "hou", "t": "盛土規制法・土地区画整理法・その他", "s": "規制区域と許可の規模、仮換地と換地処分、その他の法令", "d": ""}, {"k": "k32_chihozei", "f": "zei", "t": "不動産取得税・固定資産税", "s": "課税標準と税率、免税点、住宅の特例、納税義務者", "d": ""}, {"k": "k33_kokuzei", "f": "zei", "t": "登録免許税・印紙税・所得税・贈与税", "s": "軽減税率、印紙税の課税文書、譲渡所得の特例、贈与税の特例", "d": ""}, {"k": "k34_kakaku", "f": "zei", "t": "地価公示・不動産鑑定評価", "s": "地価公示の手続き、鑑定評価の3手法と価格の種類", "d": ""}, {"k": "k35_kiko", "f": "men", "t": "住宅金融支援機構・景品表示法", "s": "機構の業務、フラット35、表示規約の禁止表示", "d": ""}, {"k": "k36_tokei", "f": "men", "t": "統計・土地・建物", "s": "令和8年版の統計、土地の適否、建物の構造と材料", "d": ""}, {"k": "k37_kaisei", "f": "kai", "t": "令和8年度の法改正まとめ", "s": "区分所有法、住所変更登記、拘禁刑、報酬の特例、建築確認", "d": ""}, {"k": "k38_honshiken", "f": "kai", "t": "令和8年度 本試験の振り返り", "s": "合格点33点・合格率18.6%、出題の傾向、次の受験への目標", "d": ""}];
+
 const F={ken:['権利関係','var(--c4)'],hou:['法令上の制限','var(--c2)'],zei:['税・価格','var(--c3)'],gyo:['宅建業法','var(--c1)'],men:['免除科目','var(--c5)'],kai:['令和8年度','var(--c6)']};
-const T=[
- {k:'tk01_menkyo',f:'gyo',t:'宅建業と免許・宅建士',s:'免許の要否、欠格事由、届出の期限、宅建士の登録と移転',q:'問28・31・33・41',d:'6:44'},
- {k:'tk02_hosho',f:'gyo',t:'保証金・媒介・業務のルール',s:'営業保証金と保証協会、媒介契約3種、広告、事務所の備え付け',q:'問26・29・30・39・40・44',d:'6:33'},
- {k:'tk03_jyusetsu',f:'gyo',t:'重説・37条書面・8種制限・報酬',s:'35条と37条、クーリングオフ、手付金等の保全、報酬計算、監督処分、履行法',q:'問27・34〜38・42・43・45',d:'7:25'},
- {k:'tk04_minpo',f:'ken',t:'民法総則',s:'制限行為能力者、意思表示と第三者、代理、時効',q:'問7',d:'5:49'},
- {k:'tk05_bukken',f:'ken',t:'物権・債権・相続',s:'登記と対抗、抵当権・法定地上権、保証、契約不適合、相続と遺留分',q:'問1〜6・8〜10',d:'6:24'},
- {k:'tk06_shakuchi',f:'ken',t:'借地借家・区分所有・登記',s:'借地の期間と対抗力、定期借家、区分所有法の改正、登記の義務化',q:'問11〜14',d:'6:06'},
- {k:'tk07_toshi',f:'hou',t:'都市計画法・建築基準法',s:'区域区分、開発許可、用途制限、建蔽率、斜線、建築確認の改正',q:'問15〜18',d:'6:09'},
- {k:'tk08_kokudo',f:'hou',t:'国土法・農地法・盛土・区画整理',s:'事後届出、農地法3・4・5条、盛土規制法の規模、仮換地と換地処分',q:'問19〜22',d:'4:50'},
- {k:'tk09_zei',f:'zei',t:'税と価格の評定',s:'不動産取得税と免税点の改正、固定資産税、登録免許税、譲渡所得、贈与税、地価公示',q:'問23〜25',d:'6:10'},
- {k:'tk10_menjo',f:'men',t:'免除科目（問46〜50）',s:'住宅金融支援機構、景品表示法、令和8年版の統計、土地、建物',q:'問46〜50',d:'4:33'},
- {k:'tk11_kaisei',f:'kai',t:'令和8年度の法改正まとめ',s:'区分所有法、住所変更登記、拘禁刑、空家の報酬特例、建築確認、税',q:'改正論点',d:'5:15'},
- {k:'tk12_honshiken',f:'kai',t:'令和8年度 本試験の振り返り',s:'合格点33点・合格率18.6%、出題の内訳と形式、次に受ける人への目標',q:'結果と講評',d:'3:51'}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const qmap=[];
-const R=(a,b,k)=>{for(let i=a;i<=b;i++)qmap[i]=k};
-R(1,6,'tk05_bukken');qmap[7]='tk04_minpo';R(8,10,'tk05_bukken');R(11,14,'tk06_shakuchi');R(15,18,'tk07_toshi');R(19,22,'tk08_kokudo');R(23,25,'tk09_zei');
-R(26,45,'tk02_hosho');[28,31,33,41].forEach(i=>qmap[i]='tk01_menkyo');[27,34,35,36,37,38,42,43,45].forEach(i=>qmap[i]='tk03_jyusetsu');R(46,50,'tk10_menjo');
+const qmap=[];const R=(a,b,k)=>{for(let i=a;i<=b;i++)qmap[i]=k};
+R(1,10,'f-ken');qmap[11]='k23_shakuchi';qmap[12]='k23_shakuchi';qmap[13]='k24_kubun';qmap[14]='k25_toki';qmap[15]='k26_toshikei';qmap[16]='k27_kaihatsu';qmap[17]='k28_kenki1';qmap[18]='k29_kenki2';qmap[19]='k31_morido';qmap[20]='k31_morido';qmap[21]='k30_kokudo';qmap[22]='k30_kokudo';qmap[23]='k32_chihozei';qmap[24]='k33_kokuzei';qmap[25]='k34_kakaku';R(26,45,'f-gyo');qmap[46]='k35_kiko';qmap[47]='k35_kiko';R(48,50,'k36_tokei');
 const fieldOf=i=>i<=14?'ken':i<=22?'hou':i<=25?'zei':i<=45?'gyo':'men';
-document.getElementById('grid50').innerHTML=Array.from({length:50},(_,j)=>{const i=j+1,t=T.find(x=>x.k===qmap[i]);return `<a class="cell" href="#${qmap[i]}" style="background:${F[fieldOf(i)][1]}" title="問${i}：${esc(t.t)}" aria-label="問${i} ${esc(t.t)}">${i}</a>`}).join('');
+const nm=k=>k.startsWith('f-')?F[k.slice(2)][0]+'のテーマ一覧':T.find(x=>x.k===k).t;
+document.getElementById('grid50').innerHTML=Array.from({length:50},(_,j)=>{const i=j+1,k=qmap[i];return `<a class="cell" href="#${k}" style="background:${F[fieldOf(i)][1]}" title="問${i}：${esc(nm(k))}" aria-label="問${i} ${esc(nm(k))}">${i}</a>`}).join('');
 document.getElementById('legend').innerHTML=[['ken',14],['hou',8],['zei',3],['gyo',20],['men',5]].map(([k,n])=>`<span><i style="background:${F[k][1]}"></i>${F[k][0]} ${n}問</span>`).join('');
 const order=['gyo','ken','hou','zei','men','kai'];
-document.getElementById('list').innerHTML=order.map(f=>{const items=T.filter(x=>x.f===f);return `<div class="field"><i style="background:${F[f][1]}"></i>${F[f][0]}<span>${items.length}テーマ</span></div><div class="cards">`+items.map(x=>{const no=T.indexOf(x)+1;return `<article class="card" id="${x.k}" style="--c:${F[f][1]}"><div class="no">テーマ${no}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="q">令和8年本試験：${esc(x.q)}</div><div class="acts"><a class="v" href="${x.k}_animation.html">▶ 動画 <small>${x.d}</small></a><a class="r" href="${x.k}_report.html">レポート</a></div></article>`}).join('')+'</div>'}).join('');
-}
+document.getElementById('list').innerHTML=order.map(f=>{const items=T.filter(x=>x.f===f);return `<div class="field" id="f-${f}"><i style="background:${F[f][1]}"></i>${F[f][0]}<span>${items.length}テーマ</span></div><div class="cards">`+items.map(x=>{const no=T.indexOf(x)+1;const acts=x.d?`<a class="v" href="${x.k}_animation.html">▶ 動画 <small>${x.d}</small></a><a class="r" href="${x.k}_report.html">レポート</a>`:`<span class="wip">制作中</span>`;return `<article class="card" id="${x.k}" style="--c:${F[f][1]}"><div class="no">テーマ${no}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="acts">${acts}</div></article>`}).join('')+'</div>'}).join('');
+
 </script>
 </body>
 </html>
