@@ -170,7 +170,23 @@ td.l,th.l{text-align:left}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
-<link rel="stylesheet" href="academy-ui.css?v=1"><style>.universe-return{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;padding:8px 14px;margin:0 0 12px;background:#252c23;border:1px solid #a08a59;border-radius:2px;color:#ffdc9b!important;font:700 14px/1.4 system-ui,sans-serif;text-decoration:none;box-sizing:border-box;white-space:nowrap}.universe-return:hover{border-color:#ffb155;background:#343f2c}.universe-return:focus-visible{outline:3px solid #ffb155;outline-offset:3px}</style></head>
+<link rel="stylesheet" href="academy-ui.css?v=1"><style>.universe-return{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;padding:8px 14px;margin:0 0 12px;background:#252c23;border:1px solid #a08a59;border-radius:2px;color:#ffdc9b!important;font:700 14px/1.4 system-ui,sans-serif;text-decoration:none;box-sizing:border-box;white-space:nowrap}.universe-return:hover{border-color:#ffb155;background:#343f2c}.universe-return:focus-visible{outline:3px solid #ffb155;outline-offset:3px}</style><style>/* ACADEMIA_MONITOR_LAYOUT_20261230 */
+@media (min-width:850px) {
+  main,#dock .in,.pane{max-width:min(1460px,calc(100vw - 64px))}
+  main{padding:32px 36px 126px}
+  #bar{padding-left:max(32px,calc((100vw - 1460px)/2 + 36px));padding-right:max(32px,calc((100vw - 1460px)/2 + 36px));min-height:60px}
+  body{font-size:19px}
+  .hero h1{font-size:clamp(40px,3.2vw,54px)}
+  .hero p,.mode span{font-size:17px}.modes{gap:22px}
+  .mode{padding:24px 28px}.mode b{font-size:25px}
+  .card{padding:22px 26px}.opt{padding:14px 0}h2{font-size:24px}
+  .stem{font-size:clamp(22px,1.85vw,28px);line-height:1.8}
+  .op{font-size:20px;line-height:1.75;padding:16px 22px}.opts{gap:14px}
+  .ex,.pt{font-size:17px;line-height:1.8}
+  .ib,.btn{min-height:48px}.goal{top:calc(env(safe-area-inset-top,0px) + 60px)}
+  .rr{font-size:17px;min-height:52px}.pane{padding:26px 30px}
+}
+</style></head>
 <body>
 <header id="bar"></header>
 <main id="app"></main>
