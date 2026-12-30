@@ -186,6 +186,66 @@ td.l,th.l{text-align:left}
   .ib,.btn{min-height:48px}.goal{top:calc(env(safe-area-inset-top,0px) + 60px)}
   .rr{font-size:17px;min-height:52px}.pane{padding:26px 30px}
 }
+</style><style>/* ACADEMIA_COMMAND_20261231 — Original Japanese industrial terminal design */
+:root{--cmd-black:#10100f;--cmd-panel:#22201b;--cmd-line:#705137;--cmd-orange:#ff9d26;--cmd-red:#c33620;--cmd-white:#fff3dc;--cmd-muted:#c7bda8}
+h1,h2,.brand{font-family:var(--acad-serif)!important;font-weight:900!important;-webkit-text-stroke:.6px currentColor;letter-spacing:-.015em}
+:where(.eyebrow,.cnt,.qn,.qno,.counter,.tm,.huge,.metric strong,.stat b,.stats strong,.count b){font-variant-numeric:tabular-nums;font-family:ui-monospace,"Roboto Mono",monospace;letter-spacing:.035em}
+:where(button,input,select,a):focus-visible{outline-color:var(--cmd-orange)!important}
+.universe-return{background:#171713!important;border:1px solid #b66f2c!important;color:#ffe2b7!important;box-shadow:inset 3px 0 #c33620}
+.universe-return:hover{background:#302217!important}
+html[data-academy=gyo],html[data-academy=terminal]{--bg:#11110f;--panel:#23211d;--line:#705137;--ink:#fff3de;--text:#fff3de;--muted:#c7bda8;--cyan:#ff9d26;--mint:#ff9d26;--amber:#ffd29c;--gold:#ffd29c}
+html[data-academy=gyo] body,html[data-academy=terminal] #stage{background:linear-gradient(90deg,#a7773520 1px,transparent 1px) 0 0/42px 42px,linear-gradient(#a7773512 1px,transparent 1px) 0 0/42px 42px,#10100f}
+html[data-academy=gyo] header,html[data-academy=terminal] #stage{border-top-color:#c33620;box-shadow:inset 0 3px #ff9d26}
+html[data-academy=gyo] header{background:#11110f;border-bottom-color:#a46633}
+html[data-academy=gyo] .hero{background:linear-gradient(125deg,#26211a,#11110f);border-color:#8c5d32;border-left-color:#c33620}
+html[data-academy=gyo] .hero h1,html[data-academy=terminal] h1{color:#fff3dc}
+html[data-academy=gyo] .eyebrow,html[data-academy=terminal] .eyebrow{color:#ffad46}
+html[data-academy=gyo] :is(.source-card,.dashboard,.library,.hero-stat,.card,.question-card,.topic-card,.explanation-card),html[data-academy=terminal] :is(.card,.recap,.statement,.step){background:linear-gradient(135deg,#28231b,#191816);border-color:#705137;box-shadow:inset 0 2px #a46b3530}
+html[data-academy=gyo] :is(.source-card b,.metrics b,.hero-stat strong),html[data-academy=terminal] :is(.huge,.metric strong,.recap b){color:#ffb34d}
+html[data-academy=gyo] :is(.section-top,.question-meta span),html[data-academy=terminal] :is(.head,.pill){border-color:#b17035}
+html[data-academy=gyo] :is(.section-top h2,h2),html[data-academy=terminal] h2{color:#ffe5bd}
+html[data-academy=gyo] :is(button,input,select),html[data-academy=terminal] button{background-color:#25211c;border-color:#81613d}
+html[data-academy=gyo] .primary,html[data-academy=terminal] button.primary{background:#ff9d26;color:#1b140a;border-color:#ffc37b}
+html[data-academy=gyo] .primary:hover,html[data-academy=terminal] button.primary:hover{background:#ffc37b;color:#1b140a}
+html[data-academy=gyo] .option:not(.correct):not(.incorrect):not(.selected){background:#201d18}
+html[data-academy=gyo] .option.selected,html[data-academy=terminal] .option.selected{background:#492e15;border-color:#ffaf47}
+html[data-academy=gyo] .option .number,html[data-academy=terminal] .key{border-color:#a46b35;border-radius:1px}
+html[data-academy=gyo] .statement,html[data-academy=terminal] .strip{background:#28231e;border-left-color:#ff9d26}
+html[data-academy=terminal] :is(footer,nav[aria-label="教材ナビゲーション"]){background:#151311!important;border-color:#a46b35}
+html[data-academy=terminal] .launch .primary small{color:#33200b}
+html[data-academy=qa],html[data-academy=cut],html[data-academy=exam]{--navy:#151411}
+html[data-academy=qa] body{background:#10100f}
+html[data-academy=qa] #app{background:#f2eddf;box-shadow:0 0 0 1px #a46b35,0 0 70px #0009}
+html[data-academy=qa] .top,html[data-academy=cut] header,html[data-academy=exam] #bar{background:#151411;color:#fff4e0;border-top:4px solid #c33620;border-bottom:2px solid #ff9d26}
+html[data-academy=qa] .top button{color:#ffb764}
+html[data-academy=qa] .btn.pri,html[data-academy=cut] .primary,html[data-academy=exam] .btn.pri{background:#22201b!important;color:#ffe0b2!important;border-color:#b46f2a!important}
+html[data-academy=qa] :is(.stat,.item),html[data-academy=cut] .card,html[data-academy=exam] :is(.card,.mode){border-top:3px solid #a66a2f;border-radius:1px!important}
+html[data-academy=qa] .stat b,html[data-academy=cut] .stats strong{color:#a13b1f}
+html[data-academy=qa] .nav,html[data-academy=cut] nav{background:#151411;border-top:2px solid #a46b35}
+html[data-academy=cut] header h1{color:#fff3dc}
+html[data-academy=cut] header p,html[data-academy=cut] .eyebrow{color:#ffb764}
+html[data-academy=cut] nav button[aria-current="page"]{background:#a7371a;color:#fff4de}
+html[data-academy=exam] .hero{border-bottom-color:#bd531e}
+html[data-academy=exam] .hero h1 .no{background:#c33620;color:#fff3dc;border-color:#c33620}
+html[data-academy=exam] .mode{border-left-color:#a46b35}
+html[data-academy=exam] .mode.study{border-left-color:#c33620}
+html[data-academy=exam] #dock{border-top:2px solid #a46b35}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+/* Dark terminal overview; light reading canvas remains available for lengthy questions. */
+html[data-academy=qa] #s-home{background:linear-gradient(90deg,#a777351c 1px,transparent 1px) 0 0/38px 38px,linear-gradient(#a777351c 1px,transparent 1px) 0 0/38px 38px,#141310;--paper:#fff2db;--paper2:#24201b;--ink:#ffedce;--graphite:#cdbfaa;--shu:#ff9d26;--rule:#594833;--rule2:#8d653b;border-top:4px solid #c33620;color:#ffedce}
+html[data-academy=qa] #s-home h1,html[data-academy=qa] #s-home .stat b{color:#ffb663}
+html[data-academy=qa] #s-home .note{color:#cdbfaa}
+html[data-academy=qa] #s-home .btn:not(.pri){border-color:#8d653b;color:#ffedce}
+html[data-academy=qa] #s-home .chip{color:#ffedce;border-color:#8d653b;background:#24201b}
+html[data-academy=qa] #s-home .chip.on{background:#ff9d26;color:#1b140a}
+html[data-academy=cut] body:has(#home:not([hidden]):not(.hidden)),html[data-academy=exam] body:has(.hero){background:linear-gradient(90deg,#a777351b 1px,transparent 1px) 0 0/42px 42px,linear-gradient(#a777351b 1px,transparent 1px) 0 0/42px 42px,#141310}
+html[data-academy=cut] #home{--ink:#fff3dc;--muted:#cdbfaa;--paper:#1b1915;--card:#26211b;--line:#705137;--teal:#ffb764;--pale:#30251a;color:var(--ink)}
+html[data-academy=cut] #home .card{color:var(--ink)}
+html[data-academy=cut] #home select{background:#161411;border-color:#8d653b;color:#fff3dc}
+html[data-academy=cut] #home .stats strong{color:#ffb764}
+html[data-academy=cut] #home button.secondary{color:#ffdfb6;border-color:#a46b35}
+html[data-academy=exam] main:has(.hero){--paper:#24201b;--ink:#fff3dc;--sub:#cdbfaa;--line:#705137;--mark:#ffaf47;--markbg:#432a1a;--chip:#30271c;color:var(--ink)}
+html[data-academy=exam] main:has(.hero) .hero h1,html[data-academy=exam] main:has(.hero) .count b{color:#ffb764}
 </style></head>
 <body>
 <header id="bar"></header>
