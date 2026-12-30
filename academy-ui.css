@@ -1,0 +1,83 @@
+/* ACADEMIA — original 1990s industrial study terminal. Content and behavior unchanged. */
+@font-face{font-family:Academia Mincho;src:url("academy-mincho.woff") format("woff");font-weight:700 900;font-display:swap}
+:root{--acad-serif:"Academia Mincho","Noto Serif CJK JP","Shippori Mincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho",serif;--acad-orange:#ff9c37;--acad-screen:#141917;--acad-steel:#282e28;--acad-grid:#68705d;--acad-bright:#f7efd7}
+h1,h2,.brand,.hero h1,.section-title h2{font-family:var(--acad-serif)!important;font-weight:900!important;letter-spacing:.015em;-webkit-text-stroke:.28px currentColor;text-wrap:balance}
+h1{line-height:1.45}
+.eyebrow,.edition,.brand-mark,.mark,.module-id,.stepno,.exam-number,.qno,.counter,.count b{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #ee9d30!important;outline-offset:3px}
+:where(button,.btn,.module,.exam-card,.card,.source-card,.mode,.stat,.chip,.tag,.dashboard,.library,.hero-stamp,.actual-home,.jump-nav a,.choice-row,.item,.primary,.secondary,.panel){border-radius:2px!important}
+:where(button,.btn,.module,.exam-card,.source-card,.mode,.jump-nav a){transition:border-color .16s,background-color .16s,box-shadow .16s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* Main dark learning terminals */
+:root[data-academy=hub],:root[data-academy=gyo],:root[data-academy=terminal]{
+ --bg:#121715;--panel:#222721;--line:#51594b;--ink:#f5efdc;--muted:#bfc6b7;--cyan:#ffab46;--amber:#ffd286;--blue:#b4cdb6;--violet:#c9c8a8;
+}
+html[data-academy=hub] body,html[data-academy=gyo] body{
+ background:linear-gradient(90deg,#9ba66f0a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(#9ba66f0a 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse at 75% -10%,#424c29 0,transparent 50%),#121715;color:var(--ink);
+}
+html[data-academy=hub] header,html[data-academy=gyo] header{
+ background:#171b15;color:#f5efd9;border-top:5px solid #ff9831;border-bottom:1px solid #77765a;box-shadow:0 9px 0 #070906,0 11px 0 #34382b;
+}
+html[data-academy=hub] .brand-mark,html[data-academy=gyo] .mark{border-radius:0;background:#b84917;color:#fff3d6;border:1px solid #fb9a44;box-shadow:inset 0 0 0 3px #1a1915}
+html[data-academy=hub] .hub-intro,html[data-academy=gyo] .hero{position:relative;background:linear-gradient(145deg,#30382b,#171d17);border:1px solid #767a55;border-left:6px solid #f19b37;padding:32px 24px;margin-top:12px}
+html[data-academy=hub] .hub-intro h1,html[data-academy=gyo] .hero h1{color:#f9efd6;font-size:clamp(31px,5vw,54px);letter-spacing:.005em;text-wrap:balance}
+html[data-academy=hub] .hub-intro:after,html[data-academy=gyo] .hero:after{content:"";position:absolute;bottom:0;right:0;width:96px;height:5px;background:repeating-linear-gradient(135deg,#aa6a22 0 6px,#232b20 6px 12px);pointer-events:none}
+html[data-academy=hub] :is(.module,.exam-card,.actual-home,.overview,.practice-strip,.stat,.hero-stamp,.actual-message,.source,.flash,.prompt,.notes,.hint),html[data-academy=gyo] :is(.source-card,.dashboard,.library,.hero-stat,.card,.question-card,.topic-card){background:linear-gradient(135deg,#2a3226,#1c251d);border-color:#59634c;color:#f1ebd6;box-shadow:inset 0 1px 0 #89906b30}
+html[data-academy=hub] .overview b,html[data-academy=gyo] .hero-stat strong{color:#ffc16c;font-family:ui-monospace,monospace;text-shadow:0 0 15px #ffad3730}
+html[data-academy=hub] .section-title,html[data-academy=gyo] .section-top{border-bottom:1px solid #777a5e;padding-bottom:8px}
+html[data-academy=hub] .section-title h2,html[data-academy=gyo] .section-top h2{font-size:clamp(19px,2.5vw,23px);color:#f7e6c6}
+html[data-academy=hub] :is(button,input,select),html[data-academy=gyo] :is(button,input,select){background-color:#252c23;border-color:#69715c}
+html[data-academy=hub] :is(button.primary,.actual-home-link.primary,.primary),html[data-academy=gyo] .primary{background:#ff9c37;color:#171810;border-color:#ffbd75;font-weight:800}
+html[data-academy=hub] :is(button:hover,.module:hover,.exam-card:hover,.jump-nav a:hover),html[data-academy=gyo] :is(button:hover,.source-card:hover){border-color:#ffb155;box-shadow:inset 0 0 0 1px #c18a4840}
+html[data-academy=hub] .jump-nav a{background:#252b21;border-color:#68735b;color:#fad7a5}
+html[data-academy=hub] .actual-hero p:not(.eyebrow){color:#c4c8b7}
+html[data-academy=hub] .actual-notice{background:#46341b;color:#f7e4b8;border-color:#ac7c38}
+html[data-academy=hub] .muted,html[data-academy=gyo] .muted{color:#c0c6b5}
+/* Test screens: warm light paper or olive-black dark mode, preserving correct/wrong contrasts. */
+:root[data-academy=exam]{--bg:#e8e5da;--paper:#faf6e9;--ink:#22271e;--sub:#505848;--line:#bbbca9;--mark:#ad3419;--markbg:#f7e2d1;--navy:#171b15;--chip:#d9ddc9;--hi:#fceab9;--serif:var(--acad-serif)}
+html[data-academy=exam] #bar{border-top:4px solid #d46b27;border-bottom:2px solid #647151;background:#171b15}
+html[data-academy=exam] .hero{border-bottom:3px double #66724c}
+html[data-academy=exam] .hero h1{font-weight:900}
+html[data-academy=exam] .hero h1 .no{border-radius:0;background:#ad3419;color:#fff7e6;border-color:#ad3419}
+html[data-academy=exam] .mode{border-left-color:#727d4d}
+html[data-academy=exam] .mode.study{border-left-color:#c05624}
+:root[data-academy=exam][data-theme=dark]{--bg:#131916;--paper:#242d21;--ink:#f3eddb;--sub:#bec5ae;--line:#58634d;--mark:#ffae6d;--markbg:#493222;--navy:#151a13;--chip:#37452b;--hi:#55492a}
+@media(prefers-color-scheme:dark){:root[data-academy=exam]:not([data-theme=light]){--bg:#131916;--paper:#242d21;--ink:#f3eddb;--sub:#bec5ae;--line:#58634d;--mark:#ffae6d;--markbg:#493222;--navy:#151a13;--chip:#37452b;--hi:#55492a}}
+/* Full-screen mock and existing dark interactive slides */
+html[data-academy=terminal] body{background:#111710}
+html[data-academy=terminal] #stage{background:radial-gradient(ellipse at 90% 5%,#464b28,transparent 50%),#171e15;border-top:8px solid #e58b34;border-bottom:4px solid #5a663f}
+html[data-academy=terminal] :root{--mint:#ffa94a}
+html[data-academy=terminal]{--mint:#ffad51;--gold:#ffda99;--text:#f5ecd8;--bg:#141b13;--panel:#293323;--line:#687354;--muted:#c1cbb4}
+html[data-academy=terminal] .eyebrow{color:#ffa94a}
+html[data-academy=terminal] h1{color:#f2e5c7}
+html[data-academy=terminal] button{border-radius:2px!important}
+html[data-academy=terminal] .stage{background:radial-gradient(ellipse at top right,#4a552d66,transparent 50%),#171e16}
+/* Mobile one-question sites retain their light reading surface. */
+:root[data-academy=qa]{--paper:#ece8d8;--paper2:#faf6e9;--ink:#252a20;--graphite:#4c5946;--shu:#a93b1d;--marker:#eec263;--rule:rgba(37,42,32,.18);--rule2:rgba(37,42,32,.38);--min:var(--acad-serif)}
+html[data-academy=qa] body{background:#171c15}
+html[data-academy=qa] #app{box-shadow:0 0 0 1px #777b5b,0 0 80px #0009}
+html[data-academy=qa] .top{background:#d4d5c2;border-top:4px solid #b34d21;border-bottom:1px solid #7c835e}
+html[data-academy=qa] h1{color:#22271f;font-size:clamp(26px,7vw,32px)}
+html[data-academy=qa] .btn.pri{background:#323c28;color:#fff2d8;border-color:#4b583b}
+html[data-academy=qa] .stat b{color:#353c28}
+:root[data-academy=cut]{--navy:#222a1e;--ink:#262d22;--muted:#53604e;--paper:#e9e5d7;--card:#faf6e9;--line:#bfc4ac;--teal:#376344;--pale:#e2eddd;--red:#ad351d;--rose:#f9e3d5;--gold:#965614;--radius:2px}
+html[data-academy=cut] header{background:linear-gradient(125deg,#3c472e,#171c15);border-top:5px solid #dc762a;border-bottom:4px double #777f57;color:#faefd5}
+html[data-academy=cut] header h1{color:#fcf0d3}
+html[data-academy=cut] .eyebrow{color:#f7bf75}
+html[data-academy=cut] .primary{background:#384731;color:#fff7e5;border-color:#384731}
+@media(max-width:650px){
+ html[data-academy=hub] .hub-intro,html[data-academy=gyo] .hero{padding:23px 15px;border-left-width:4px}
+ html[data-academy=hub] .hub-intro h1,html[data-academy=gyo] .hero h1{font-size:clamp(28px,7.5vw,39px)}
+ html[data-academy=hub] header,html[data-academy=gyo] header{gap:10px}
+}
+/* Stronger panel markings and a single action palette. */
+html[data-academy=hub] .actual-home-link{background:#2a3326!important;border:1px solid #858c59!important;color:#ffdc9b!important;border-radius:1px!important}
+html[data-academy=hub] .actual-home-link:first-child{background:#f5a13f!important;color:#20170c!important;border-color:#ffd397!important}
+html[data-academy=hub] .hub-intro .eyebrow{font-weight:800;display:inline-block;background:#bd431c;color:#fff6d9;padding:5px 9px;letter-spacing:.14em}
+html[data-academy=hub] .brand-mark{font-family:var(--acad-serif);font-size:21px}
+html[data-academy=exam] a{color:#c55b23}
+@media(prefers-color-scheme:dark){html[data-academy=exam]:not([data-theme=light]) a{color:#ffb877}}
+html[data-academy=exam][data-theme=dark] a{color:#ffb877}
+html[data-academy=terminal] nav[aria-label="教材ナビゲーション"]{background:#1a2117!important;border-bottom:1px solid #7d8459;border-top:4px solid #e48b32}
+html[data-academy=terminal] nav[aria-label="教材ナビゲーション"] :is(button,select){background:#292f23!important;border-color:#7d8459!important;color:#f7e7c6!important}
+html[data-academy=terminal] nav[aria-label="教材ナビゲーション"] a{color:#ffbf77!important}
