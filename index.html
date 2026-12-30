@@ -170,7 +170,7 @@ td.l,th.l{text-align:left}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
-<link rel="stylesheet" href="academy-ui.css?v=1"></head>
+<link rel="stylesheet" href="academy-ui.css?v=1"><style>.universe-return{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;padding:8px 14px;margin:0 0 12px;background:#252c23;border:1px solid #a08a59;border-radius:2px;color:#ffdc9b!important;font:700 14px/1.4 system-ui,sans-serif;text-decoration:none;box-sizing:border-box;white-space:nowrap}.universe-return:hover{border-color:#ffb155;background:#343f2c}.universe-return:focus-visible{outline:3px solid #ffb155;outline-offset:3px}</style></head>
 <body>
 <header id="bar"></header>
 <main id="app"></main>
@@ -596,7 +596,7 @@ function home(){
   const run=LS.get(K.run,null),hist=LS.get(K.hist,[]),stat=LS.get(K.stat,{}),last=LS.get(K.last,null);
   bar('<div class="grow bt">宅建2026 模試02</div>');dock('');
   const d=daysLeft();
-  let h='<section class="hero"><h1>本試験型模試<span class="no">02</span></h1>'+
+  let h='<section class="hero"><a class="universe-return" href="https://hideki-multiverse.hideking012.chatgpt.site/">宇宙へ戻る</a><h1>本試験型模試<span class="no">02</span></h1>'+
    '<p>50問・4肢択一。令和8年4月1日施行の法令と最新の統計で作問しています。</p>'+
    (d>=0?'<div class="count"><b>'+d+'</b><span>日　本試験 10月18日（日）まで</span></div>':'')+'</section>';
   if(run){const done=run.mode==='study'?Object.keys(run.checked).length:Object.keys(run.ans).length;
